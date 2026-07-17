@@ -1,0 +1,96 @@
+#################################################
+# DriveBackupV3   -   based on DriveBackupV2 by Max Maeder (MaxTheGinus)
+#################################################
+
+# DOCUMENTATION HAS MOVED
+# Now available online at: https://github.com/MaxMaeder/DriveBackupV2/wiki
+
+version: 3
+
+delay: 60
+backup-thread-priority: 1
+keep-count: 20
+local-keep-count: 0
+zip-compression: 1
+backups-require-players: true
+disable-saving-during-backups: true
+
+scheduled-backups: false
+backup-schedule-list:
+
+backup-list:
+- path: "."
+  format: "Backup-server-%FORMAT.zip"
+  create: true
+
+external-backup-list:
+
+local-save-directory: "backups"
+remote-save-directory: "backups"
+
+googledrive:
+  enabled: false
+  shared-drive-id: ""
+onedrive:
+  enabled: false
+  # Required for direct OneDrive login. Use your own Microsoft Entra application
+  # configured as a public client with the device-code flow enabled.
+  client-id: "57e05cb5-ac6a-43f0-8566-ac102ad37077"
+  # common = work/school and personal accounts; 
+  # consumers = personal accounts only;
+  # organizations = work/school accounts only; a tenant UUID can also be used.
+  tenant: "consumers"
+# Alternative OneDrive without a client-id in this plugin. Install rclone on the
+# server, run "rclone config", create a OneDrive remote, then enable this method.
+rclone:
+  enabled: false
+  executable: "rclone"
+  config-file: ""
+  remote: "onedrive"
+  remote-save-directory: "backups"
+  timeout-seconds: 3600
+dropbox:
+  enabled: false
+webdav:
+  enabled: false
+  hostname: "http://example.com/directory"
+  username: "Username"
+  password: "Password"
+nextcloud:
+  enabled: false
+  hostname: "https://example.com/remote.php/dav/files/user/"
+  username: "Username"
+  password: "Password"
+  chunk-size: 20_000_000
+s3:
+  enabled: false
+  endpoint: "https://s3.us-west-2.amazonaws.com"
+  access-key: "AKIAxxxxxxxxxxxxxxxx"
+  secret-key: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  bucket: "bucket"
+ftp:
+  enabled: false
+  hostname: "ftp.example.com"
+  port: 21
+  sftp: false
+  ftps: false
+  username: "Username"
+  password: "Password"
+  sftp-public-key: 
+  sftp-passphrase: 
+  working-dir:
+
+messages:
+  send-in-chat: true
+  prefix: "&6[&4DriveBackupV3&6] "
+  default-color: "&3"
+
+advanced:
+  metrics: true
+  # Disabled for this customized V3 build: the upstream feed only contains V2 releases.
+  update-check: false
+  suppress-errors: false
+  debug: false
+  date-language: "en"
+  date-timezone: "-00:00"
+  ftp-file-separator: "/"
